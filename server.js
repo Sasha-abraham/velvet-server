@@ -14,6 +14,7 @@ app.use('/api/auth',    require('./routes/auth'));
 app.use('/api/movies',  require('./routes/movies'));
 app.use('/api/logs',    require('./routes/logs'));
 app.use('/api/reviews', require('./routes/reviews'));
+app.use('/api/ai',      require('./routes/ai'));
 
 // Health check
 app.get('/', (req, res) => res.send('Velvet API running'));
@@ -28,3 +29,5 @@ mongoose
     );
   })
   .catch(err => console.error('MongoDB connection error:', err));
+
+  app.use('/api/ai', require('./routes/ai'));
