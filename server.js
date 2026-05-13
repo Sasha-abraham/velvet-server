@@ -7,10 +7,8 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    /\.vercel\.app$/
-  ]
+  origin: true,
+  credentials: true
 }));
 app.use(express.json());
 
@@ -35,4 +33,3 @@ mongoose
   })
   .catch(err => console.error('MongoDB connection error:', err));
 
-  app.use('/api/ai', require('./routes/ai'));
