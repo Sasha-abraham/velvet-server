@@ -54,15 +54,9 @@ exports.deleteLog = async (req, res) => {
   }
 };
 
-exports.getMovieReviews = async (req, res) => {
-  try {
-    const reviews = await Log.find({
-      tmdbId: req.params.tmdbId,
-      review: { $ne: "" }
-    }).populate("user", "name");
-
-    res.json(reviews);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
+module.exports = {
+   saveLog,
+   getUserLogs,
+   deleteLog,
+   getMovieReviews
 };
