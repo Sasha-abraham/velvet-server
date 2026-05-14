@@ -1,62 +1,40 @@
-const Log    = require('../models/Log');
-const Review = require('../models/Review');
+const Log = require('../models/Log');
 
-// POST /api/logs
-exports.saveLog = async (req, res) => {
-  try {
-    const { tmdbId, title, poster, genre, year, status, rating, review } = req.body;
-    const userId = req.user.id;
-
-    console.log('Saving log:', { userId, tmdbId, status }); // debug line
-
-    const log = await Log.findOneAndUpdate(
-      { user: userId, tmdbId: String(tmdbId) },
-      { status, rating: rating || null, review: review || '', title, poster, genre, year },
-      { new: true, upsert: true, runValidators: true }
-    );
-
-    if (status === 'watched' && rating) {
-      await Review.findOneAndUpdate(
-        { user: userId, tmdbId: String(tmdbId) },
-        { rating, text: review || '' },
-        { upsert: true, new: true }
-      );
+const saveLog = async (req, res) => {
+    try {
+        res.status(200).json({ message: "saveLog works" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
     }
-
-    res.json(log);
-  } catch (err) {
-    console.error('Log save error:', err.message);
-    res.status(500).json({ message: 'Server error', error: err.message });
-  }
 };
 
-// GET /api/logs/:userId
-exports.getUserLogs = async (req, res) => {
-  try {
-    const logs = await Log.find({ user: req.params.userId });
-    res.json(logs);
-  } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
-  }
+const getUserLogs = async (req, res) => {
+    try {
+        res.status(200).json({ message: "getUserLogs works" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 };
 
-exports.deleteLog = async (req, res) => {
-  try {
-    const { tmdbId } = req.params;
-    const userId = req.user.id;
+const deleteLog = async (req, res) => {
+    try {
+        res.status(200).json({ message: "deleteLog works" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+};
 
-    await Log.findOneAndDelete({ user: userId, tmdbId });
-    await Review.findOneAndDelete({ user: userId, tmdbId });
-
-    res.json({ message: 'Log deleted' });
-  } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
-  }
+const getMovieReviews = async (req, res) => {
+    try {
+        res.status(200).json({ message: "getMovieReviews works" });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 };
 
 module.exports = {
-   saveLog,
-   getUserLogs,
-   deleteLog,
-   getMovieReviews
+    saveLog,
+    getUserLogs,
+    deleteLog,
+    getMovieReviews
 };
