@@ -1,12 +1,14 @@
-const Review = require('../models/Review');
+const Log = require('../models/Log');
 
 exports.getReviews = async (req, res) => {
   try {
-    const reviews = await Review.find({ movie: req.params.movieId })
-      .populate('user', 'name')
-      .sort({ createdAt: -1 });
+    const reviews = await Log.find({
+      tmdbId: req.params.movieId,
+      review: { $ne: '' }
+    }).populate('user', 'name');
+
     res.json(reviews);
   } catch (err) {
-    res.status(500).json({ message: 'Server error', error: err.message });
+    res.status(500).json({ error: err.message });
   }
 };
