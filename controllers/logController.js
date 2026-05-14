@@ -54,7 +54,7 @@ exports.deleteLog = async (req, res) => {
   }
 };
 
-export const getMovieReviews = async (req, res) => {
+exports.getMovieReviews = async (req, res) => {
   try {
     const reviews = await Log.find({
       tmdbId: req.params.tmdbId,
